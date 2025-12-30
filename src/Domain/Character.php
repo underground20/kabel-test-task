@@ -2,6 +2,7 @@
 
 namespace App\Domain;
 
+use App\Infrastructure\Uuid\Id;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
@@ -12,9 +13,8 @@ use Symfony\Component\Serializer\Attribute\SerializedName;
 class Character
 {
     #[ORM\Id]
-    #[ORM\GeneratedValue]
-    #[ORM\Column(type: Types::INTEGER)]
-    private ?int $id = null;
+    #[ORM\Column(type: 'uuid_binary')]
+    private Id $id;
 
     #[Groups('api')]
     #[SerializedName('name')]
@@ -36,8 +36,9 @@ class Character
     #[ORM\Column(type: Types::STRING, length: 255, nullable: true)]
     private ?string $url;
 
-    public function __construct(string $name, Gender $gender, CharacterStatus $characterStatus, ?string $url)
+    public function __construct(Id $id, string $name, Gender $gender, CharacterStatus $characterStatus, ?string $url)
     {
+        $this->id = $id;
         $this->name = $name;
         $this->gender = $gender;
         $this->status = $characterStatus;
