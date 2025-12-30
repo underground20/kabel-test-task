@@ -10,6 +10,7 @@ use App\App\Import\Model\ImportType;
 use App\Domain\Character;
 use App\Domain\Episode;
 use App\Infrastructure\Persistence\ImportRepository;
+use App\Infrastructure\Uuid\Id;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
@@ -157,7 +158,7 @@ final class ImportCharactersAndEpisodesCommand extends Command
         [$season, $series] = Mapper::mapSeasonAndSeries($episodeInfo->episode);
         $releaseDate = \DateTimeImmutable::createFromFormat('F j, Y', $episodeInfo->releaseDate);
 
-        $episode = new Episode($episodeInfo->name, $season, $series, $releaseDate);
+        $episode = new Episode(new Id(), $episodeInfo->name, $season, $series, $releaseDate);
         $this->em->persist($episode);
 
         return $episode;
@@ -166,6 +167,7 @@ final class ImportCharactersAndEpisodesCommand extends Command
     private function createCharacter(CharacterInfo $characterInfo): Character
     {
         $character = new Character(
+            new Id(),
             $characterInfo->name,
             Mapper::mapGender($characterInfo->gender),
             Mapper::mapStatus($characterInfo->status),

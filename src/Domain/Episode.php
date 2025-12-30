@@ -3,10 +3,12 @@
 namespace App\Domain;
 
 use App\Infrastructure\Persistence\EpisodeRepository;
+use App\Infrastructure\Uuid\Id;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use JMS\Serializer\Annotation as Serializer;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Serializer\Attribute\SerializedName;
 
@@ -14,10 +16,12 @@ use Symfony\Component\Serializer\Attribute\SerializedName;
 #[ORM\Table(name: 'episodes')]
 class Episode
 {
+    #[Groups('api')]
+    #[SerializedName('id')]
+    #[Serializer\Type('string')]
     #[ORM\Id]
-    #[ORM\GeneratedValue]
-    #[ORM\Column(type: Types::INTEGER)]
-    private ?int $id = null;
+    #[ORM\Column(type: 'uuid_binary')]
+    private Id $id;
 
     #[Groups('api')]
     #[SerializedName('title')]
@@ -55,8 +59,9 @@ class Episode
     #[ORM\ManyToMany(targetEntity: Character::class, cascade: ['persist', 'remove'])]
     private Collection $characters;
 
-    public function __construct(string $title, int $season, int $series, \DateTimeImmutable $releaseDate)
+    public function __construct(Id $id, string $title, int $season, int $series, \DateTimeImmutable $releaseDate)
     {
+        $this->id = $id;
         $this->title = $title;
         $this->season = $season;
         $this->series = $series;
@@ -95,7 +100,7 @@ class Episode
         return $this->season;
     }
 
-    public function getId(): ?int
+    public function getId(): Id
     {
         return $this->id;
     }
