@@ -26,14 +26,14 @@ final class EpisodeRepository extends ServiceEntityRepository
             $qb->setParameter('season', $filter->season);
         }
 
-        if (null !== $filter->from) {
+        if (null !== $filter->dateFrom) {
             $qb->andWhere('e.releaseDate >= :from');
-            $qb->setParameter('from', $filter->from);
+            $qb->setParameter('from', $filter->dateFrom);
         }
 
-        if (null !== $filter->to) {
+        if (null !== $filter->dateTo) {
             $qb->andWhere('e.releaseDate < :to');
-            $qb->setParameter('to', $filter->to);
+            $qb->setParameter('to', $filter->dateTo);
         }
 
         return $qb->getQuery();

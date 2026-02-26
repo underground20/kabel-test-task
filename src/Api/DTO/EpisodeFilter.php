@@ -2,12 +2,24 @@
 
 namespace App\Api\DTO;
 
-final class EpisodeFilter
+use Symfony\Component\Validator\Constraints as Assert;
+
+final readonly class EpisodeFilter
 {
     public function __construct(
-        public ?int $season,
-        public ?\DateTimeImmutable $from,
-        public ?\DateTimeImmutable $to,
+        #[Assert\Type('int')]
+        #[Assert\GreaterThanOrEqual(1)]
+        public ?int $season = null,
+
+        #[Assert\Type(\DateTimeInterface::class)]
+        public ?\DateTimeImmutable $dateFrom = null,
+
+        #[Assert\Type(\DateTimeInterface::class)]
+        public ?\DateTimeImmutable $dateTo = null,
+
+        #[Assert\Type('int')]
+        #[Assert\GreaterThanOrEqual(1)]
+        public int $page = 1
     ) {
     }
 }
