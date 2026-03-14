@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Api\DTO;
+namespace App\Api\EpisodesList;
 
 use Symfony\Component\Validator\Constraints as Assert;
 
-final readonly class EpisodeFilter
+final readonly class Filter
 {
     public function __construct(
         #[Assert\Type('int')]

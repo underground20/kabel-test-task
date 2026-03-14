@@ -1,0 +1,58 @@
+<?php
+
+namespace App\Tests;
+
+use Doctrine\Bundle\FixturesBundle\Fixture;
+use Doctrine\Common\DataFixtures\Executor\ORMExecutor;
+use Doctrine\Common\DataFixtures\Loader;
+use Doctrine\Common\DataFixtures\Purger\ORMPurger;
+use Doctrine\ORM\EntityManagerInterface;
+
+class WebTestCase extends \Symfony\Bundle\FrameworkBundle\Test\WebTestCase
+{
+    /** @return array<class-string<Fixture>> */
+    protected function getFixtures(): array
+    {
+        return [];
+    }
+
+    protected static function createClient(array $options = [], array $server = []): TestClient
+    {
+        $kernel = static::bootKernel($options);
+
+        $client = new TestClient($kernel, $server);
+        static::getClient($client);
+
+        return $client;
+    }
+
+    protected function setUp(): void
+    {
+        $this->loadFixtures();
+        parent::setUp();
+    }
+
+    protected function getEntityManager(): EntityManagerInterface
+    {
+        return self::getContainer()->get(EntityManagerInterface::class);
+    }
+
+    protected function loadFixtures(): void
+    {
+        if (empty($this->getFixtures())) {
+            return;
+        }
+
+         $loader = new Loader();
+         foreach ($this->getFixtures() as $fixtureClass) {
+             $fixture = new $fixtureClass();
+             $loader->addFixture($fixture);
+         }
+
+         $em = $this->getEntityManager();
+         $purger = new ORMPurger($em);
+         $executor = new ORMExecutor($em, $purger);
+
+         $executor->execute($loader->getFixtures());
+     }
+}

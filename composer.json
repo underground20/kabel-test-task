@@ -14,7 +14,6 @@
         "fakerphp/faker": "^1.24",
         "guzzlehttp/guzzle": "^7.10",
         "jms/serializer-bundle": "^5.5",
-        "knplabs/knp-paginator-bundle": "^6.10",
         "symfony/console": "^8.0",
         "symfony/dotenv": "^8.0",
         "ramsey/uuid": "^4.9",
@@ -25,13 +24,15 @@
         "symfony/runtime": "^8.0",
         "symfony/serializer": "^8.0",
         "symfony/validator": "^8.0",
-        "symfony/yaml": "^8.0",
-        "twig/twig": "^3.23"
+        "symfony/yaml": "^8.0"
     },
     "require-dev": {
+        "dama/doctrine-test-bundle": "^8.6",
+        "doctrine/doctrine-fixtures-bundle": "^4.3",
         "friendsofphp/php-cs-fixer": "^3.89",
         "phpstan/phpstan": "^2.1",
-        "phpunit/phpunit": "^12.4"
+        "phpunit/phpunit": "^12.4",
+        "symfony/browser-kit": "8.*"
     },
     "config": {
         "allow-plugins": {
