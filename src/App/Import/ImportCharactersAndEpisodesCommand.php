@@ -135,14 +135,14 @@ final class ImportCharactersAndEpisodesCommand extends Command
     private function addCharactersInEpisodes(array $urlsToEpisodes, array $episodeUrlsToCharacters, OutputInterface $output): void
     {
         foreach ($urlsToEpisodes as $url => $episode) {
-            $output->writeln("Episode '$episode' - add characters");
+            $output->writeln("Episode '{$episode->getId()}' - add characters");
             $characters = $episodeUrlsToCharacters[$url] ?? [];
             if (empty($characters)) {
                 continue;
             }
 
             foreach ($characters as $character) {
-                $output->writeln("Add character '$character'");
+                $output->writeln("Add character '{$character->getId()}'");
                 $episode->addCharacter($character);
                 $this->em->persist($episode);
             }
@@ -157,6 +157,9 @@ final class ImportCharactersAndEpisodesCommand extends Command
     {
         [$season, $series] = Mapper::mapSeasonAndSeries($episodeInfo->episode);
         $releaseDate = \DateTimeImmutable::createFromFormat('F j, Y', $episodeInfo->releaseDate);
+        if (!$releaseDate) {
+            throw new \RuntimeException('Could not parse release date');
+        }
 
         $episode = new Episode(new Id(), $episodeInfo->name, $season, $series, $releaseDate);
         $this->em->persist($episode);

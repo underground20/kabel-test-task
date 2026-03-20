@@ -12,7 +12,7 @@ class Review
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column(type: Types::INTEGER)]
-    private ?int $id = null;
+    private int $id;
 
     #[ORM\Column(type: Types::STRING, length: 150)]
     private string $author;
@@ -37,5 +37,10 @@ class Review
         $this->publicationDate = $publicationDate;
         $this->rating = $rating;
         $this->episode = $episode;
+    }
+
+    public function getId(): int
+    {
+        return $this->id;
     }
 }

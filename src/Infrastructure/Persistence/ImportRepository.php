@@ -7,6 +7,7 @@ use App\App\Import\Model\ImportType;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
+/** @template-extends ServiceEntityRepository<Import> */
 final class ImportRepository extends ServiceEntityRepository
 {
     public function __construct(ManagerRegistry $registry)

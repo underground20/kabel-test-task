@@ -11,6 +11,7 @@ final class TestClient extends KernelBrowser
         $this->request('GET', $url);
     }
 
+    /** @param array<string, mixed> $body */
     public function post(string $url, array $body): void
     {
         $this->request(

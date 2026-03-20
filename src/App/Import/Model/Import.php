@@ -12,7 +12,7 @@ class Import
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column(type: Types::INTEGER)]
-    private ?int $id = null;
+    private int $id;
 
     #[ORM\Column(type: Types::ENUM, enumType: ImportType::class)]
     private ImportType $type;
@@ -43,11 +43,6 @@ class Import
         $this->date = $date;
     }
 
-    public function getType(): ImportType
-    {
-        return $this->type;
-    }
-
     public function getLastPage(): int
     {
         return $this->lastPage;
@@ -56,11 +51,6 @@ class Import
     public function getLastId(): int
     {
         return $this->lastId;
-    }
-
-    public function getDate(): \DateTimeInterface
-    {
-        return $this->date;
     }
 
     public function getImportedCount(): int

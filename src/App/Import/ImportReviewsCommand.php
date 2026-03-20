@@ -111,7 +111,7 @@ final class ImportReviewsCommand extends Command
         return $text;
     }
 
-    /** @return array<int> */
+    /** @return list<string> */
     private function getEpisodesIds(): array
     {
         $stmt = $this->connection->executeQuery(
@@ -128,7 +128,14 @@ final class ImportReviewsCommand extends Command
         return array_column($data, 'id');
     }
 
-    /** @param array<string, string|int> $reviews */
+    /** @param non-empty-list<array{
+     *     author: string,
+     *     text: string,
+     *     publication_date: non-falsy-string,
+     *     rating: int,
+     *     episode_id: string
+     * }> $reviews
+     */
     private function addReviews(array $reviews): void
     {
         $values = [];

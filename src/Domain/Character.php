@@ -34,4 +34,9 @@ class Character
         $this->status = $characterStatus;
         $this->url = $url;
     }
+
+    public function getId(): Id
+    {
+        return $this->id;
+    }
 }

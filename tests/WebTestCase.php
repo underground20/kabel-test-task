@@ -16,6 +16,10 @@ class WebTestCase extends \Symfony\Bundle\FrameworkBundle\Test\WebTestCase
         return [];
     }
 
+    /**
+     * @param array<string, mixed> $options
+     * @param array<string, mixed> $server
+     */
     protected static function createClient(array $options = [], array $server = []): TestClient
     {
         $kernel = static::bootKernel($options);
@@ -34,6 +38,7 @@ class WebTestCase extends \Symfony\Bundle\FrameworkBundle\Test\WebTestCase
 
     protected function getEntityManager(): EntityManagerInterface
     {
+        // @phpstan-ignore return.type
         return self::getContainer()->get(EntityManagerInterface::class);
     }
 
@@ -43,16 +48,16 @@ class WebTestCase extends \Symfony\Bundle\FrameworkBundle\Test\WebTestCase
             return;
         }
 
-         $loader = new Loader();
-         foreach ($this->getFixtures() as $fixtureClass) {
-             $fixture = new $fixtureClass();
-             $loader->addFixture($fixture);
-         }
+        $loader = new Loader();
+        foreach ($this->getFixtures() as $fixtureClass) {
+            $fixture = new $fixtureClass();
+            $loader->addFixture($fixture);
+        }
 
-         $em = $this->getEntityManager();
-         $purger = new ORMPurger($em);
-         $executor = new ORMExecutor($em, $purger);
+        $em = $this->getEntityManager();
+        $purger = new ORMPurger($em);
+        $executor = new ORMExecutor($em, $purger);
 
-         $executor->execute($loader->getFixtures());
-     }
+        $executor->execute($loader->getFixtures());
+    }
 }

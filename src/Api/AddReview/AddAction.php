@@ -26,7 +26,7 @@ final class AddAction extends AbstractController
     )]
     public function __invoke(string $episodeId, #[MapRequestPayload] ReviewInput $input): Response
     {
-        $episode = $this->episodeRepository->find($episodeId);
+        $episode = $this->episodeRepository->findOneById($episodeId);
         if ($episode === null) {
             return $this->json([
                 'error' => 'Episode not found',

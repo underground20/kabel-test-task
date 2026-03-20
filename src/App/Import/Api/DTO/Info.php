@@ -6,19 +6,15 @@ use JMS\Serializer\Annotation\Type;
 
 class Info
 {
-    #[Type('integer')]
-    public int $count;
-
-    #[Type('integer')]
-    public int $pages;
-
-    #[Type('string')]
-    public ?string $next;
-
-    #[Type('string')]
-    public ?string $prev;
-
-    public function __construct(int $count = 0, int $pages = 0, ?string $next = null, ?string $prev = null)
-    {
+    public function __construct(
+        #[Type('integer')]
+        public int $count = 0,
+        #[Type('integer')]
+        public int $pages = 0,
+        #[Type('string')]
+        public ?string $next = null,
+        #[Type('string')]
+        public ?string $prev = null
+    ) {
     }
 }

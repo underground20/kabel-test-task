@@ -30,13 +30,13 @@ class Episode
     private int $series;
 
     /**
-     * @var Collection<Review>
+     * @var Collection<int, Review>
      */
     #[ORM\OneToMany(targetEntity: Review::class, mappedBy: 'episode', cascade: ['persist', 'remove'])]
     private Collection $reviews;
 
     /**
-     * @var Collection<Character>
+     * @var Collection<int, Character>
      */
     #[ORM\ManyToMany(targetEntity: Character::class, cascade: ['persist', 'remove'])]
     private Collection $characters;
