@@ -1,5 +1,5 @@
 controllers:
     resource:
-        path: ../src/Api/
-        namespace: App\Api
+        path: ../src/Movie/Api
+        namespace: Modular\Movie\Api
     type: attribute

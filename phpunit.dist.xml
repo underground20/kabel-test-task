@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <phpunit
-        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.0/phpunit.xsd"
-        bootstrap="vendor/autoload.php"
-        cacheDirectory="var/cache/.phpunit.cache"
-        colors="true"
-        failOnWarning="true"
-        failOnRisky="true"
-        failOnEmptyTestSuite="true"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.0/phpunit.xsd"
+    bootstrap="vendor/autoload.php"
+    cacheDirectory="var/cache/.phpunit.cache"
+    colors="true"
+    failOnWarning="true"
+    failOnRisky="true"
+    failOnEmptyTestSuite="true"
 >
     <php>
-        <server name="KERNEL_CLASS" value="App\Infrastructure\Kernel" />
+        <server name="KERNEL_CLASS" value="Modular\Infrastructure\Kernel" />
         <server name="APP_ENV" value="test" />
     </php>
     <extensions>
@@ -19,6 +19,9 @@
     <testsuites>
         <testsuite name="test">
             <directory>tests</directory>
+        </testsuite>
+        <testsuite name="Modules test">
+            <directory suffix="Test.php">src/**/</directory>
         </testsuite>
     </testsuites>
 </phpunit>

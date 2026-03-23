@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Infrastructure;
+namespace Modular\Infrastructure;
 
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
 use Symfony\Component\HttpKernel\Kernel as BaseKernel;

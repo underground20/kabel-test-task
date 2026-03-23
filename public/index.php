@@ -1,6 +1,6 @@
 <?php
 
-use App\Infrastructure\Kernel;
+use Modular\Infrastructure\Kernel;
 
 require_once dirname(__DIR__).'/vendor/autoload_runtime.php';
 

@@ -3,7 +3,7 @@ doctrine:
         url: '%env(resolve:DATABASE_URL)%'
         profiling_collect_backtrace: '%kernel.debug%'
         types:
-            uuid_binary: 'App\Infrastructure\Doctrine\DBAL\IdType'
+            uuid_binary: 'Modular\Infrastructure\Doctrine\DBAL\IdType'
     orm:
         naming_strategy: doctrine.orm.naming_strategy.underscore_number_aware
         identity_generation_preferences:
@@ -13,14 +13,14 @@ doctrine:
             App:
                 type: attribute
                 is_bundle: false
-                dir: '%kernel.project_dir%/src/Domain'
-                prefix: 'App\Domain'
-                alias: App
+                dir: '%kernel.project_dir%/src/Movie/Domain'
+                prefix: 'Modular\Movie\Domain'
+                alias: Modular
             Import:
                 type: attribute
                 is_bundle: false
-                dir: '%kernel.project_dir%/src/App/Import/Model'
-                prefix: 'App\App\Import\Model'
+                dir: '%kernel.project_dir%/src/Movie/App/Import/Model'
+                prefix: 'Modular\Movie\App\Import\Model'
                 alias: Import
         controller_resolver:
             auto_mapping: false

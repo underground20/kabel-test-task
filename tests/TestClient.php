@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Tests;
+namespace Modular\Tests;
 
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Component\HttpFoundation\Response;

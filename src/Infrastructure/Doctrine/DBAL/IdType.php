@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Infrastructure\Doctrine\DBAL;
+namespace Modular\Infrastructure\Doctrine\DBAL;
 
-use App\Infrastructure\Uuid\Id;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Doctrine\DBAL\Types\Type;
+use Modular\Infrastructure\Uuid\Id;
 use Ramsey\Uuid\Uuid;
 
 final class IdType extends Type

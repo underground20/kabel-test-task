@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Tests\Fixture;
+namespace Modular\Tests\Fixture;
 
-use App\Domain\Episode;
-use App\Infrastructure\Uuid\Id;
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Persistence\ObjectManager;
+use Modular\Infrastructure\Uuid\Id;
+use Modular\Movie\Domain\Episode;
 
 final class EpisodeFixture extends Fixture
 {

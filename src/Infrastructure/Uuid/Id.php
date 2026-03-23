@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Infrastructure\Uuid;
+namespace Modular\Infrastructure\Uuid;
 
 use Ramsey\Uuid\Uuid;
 use Ramsey\Uuid\UuidInterface;

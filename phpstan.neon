@@ -5,6 +5,8 @@ parameters:
     level: 8
     paths:
         - src
+    excludePaths:
+        - src/**/Tests/*
 
     doctrine:
         objectManagerLoader: tests/object-manager.php

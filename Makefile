@@ -42,3 +42,6 @@ composer-validate:
 prepare-test-db:
 	docker compose exec php-cli bin/console doctrine:database:create --env=test
 	docker compose exec php-cli bin/console doctrine:migrations:migrate --no-interaction --env=test
+
+run-tests:
+	docker compose exec php-cli vendor/bin/phpunit --colors=always

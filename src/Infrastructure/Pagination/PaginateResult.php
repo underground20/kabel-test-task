@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Infrastructure\Pagination;
+namespace Modular\Infrastructure\Pagination;
 
 final class PaginateResult
 {

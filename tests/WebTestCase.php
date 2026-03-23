@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Tests;
+namespace Modular\Tests;
 
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\Executor\ORMExecutor;

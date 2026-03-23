@@ -1,6 +1,6 @@
 <?php
 
-use App\Infrastructure\Kernel;
+use Modular\Infrastructure\Kernel;
 
 require __DIR__ . '/bootstrap.php';
 
