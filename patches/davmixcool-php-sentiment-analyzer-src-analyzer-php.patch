@@ -1,0 +1,11 @@
+--- ../src/Analyzer.php
++++ ../src/Analyzer.php
+@@ -13,6 +13,8 @@
+ {
+     private $lexicon_file = "";
+     private $lexicon = "";
++    private $emoji_lexicon = "";
++    private $emojis = [];
+ 
+     private $current_sentitext = null;
+ 
