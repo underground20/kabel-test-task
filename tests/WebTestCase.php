@@ -7,9 +7,21 @@ use Doctrine\Common\DataFixtures\Executor\ORMExecutor;
 use Doctrine\Common\DataFixtures\Loader;
 use Doctrine\Common\DataFixtures\Purger\ORMPurger;
 use Doctrine\ORM\EntityManagerInterface;
+use Faker\Factory;
+use Faker\Generator;
 
 class WebTestCase extends \Symfony\Bundle\FrameworkBundle\Test\WebTestCase
 {
+    protected ?Generator $faker = null {
+        get {
+            if ($this->faker === null) {
+                $this->faker = Factory::create();
+            }
+
+            return $this->faker;
+        }
+    }
+
     /** @return array<class-string<Fixture>> */
     protected function getFixtures(): array
     {

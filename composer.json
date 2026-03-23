@@ -11,7 +11,6 @@
         "doctrine/doctrine-bundle": "^3.0",
         "doctrine/doctrine-migrations-bundle": "^3.7",
         "doctrine/orm": "^3.5",
-        "fakerphp/faker": "^1.24",
         "guzzlehttp/guzzle": "^7.10",
         "jms/serializer-bundle": "^5.5",
         "symfony/console": "^8.0",
@@ -29,6 +28,7 @@
     "require-dev": {
         "dama/doctrine-test-bundle": "^8.6",
         "doctrine/doctrine-fixtures-bundle": "^4.3",
+        "fakerphp/faker": "^1.24",
         "friendsofphp/php-cs-fixer": "^3.89",
         "phpstan/phpstan": "^2.1",
         "phpstan/phpstan-doctrine": "^2.0",
