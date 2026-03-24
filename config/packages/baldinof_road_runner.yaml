@@ -1,0 +1,15 @@
+baldinof_road_runner:
+    # When the kernel should be rebooted.
+    # See https://github.com/baldinof/roadrunner-bundle#kernel-reboots
+    kernel_reboot:
+        strategy: [on_exception, memory]
+        allowed_exceptions:
+            - Symfony\Component\HttpKernel\Exception\HttpExceptionInterface
+            - Symfony\Component\Serializer\Exception\ExceptionInterface
+        memory_threshold_mb: 256
+
+    # Allow to send prometheus metrics to the main RoadRunner process,
+    # via a `Spiral\RoadRunner\MetricsInterface` service.
+    # See https://github.com/baldinof/roadrunner-bundle#metrics
+    metrics:
+        enabled: false
