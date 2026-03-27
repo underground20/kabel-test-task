@@ -12,7 +12,7 @@ final class CharactersListResponse
         #[Type(Info::class)]
         #[SerializedName('info')]
         public Info $info,
-        #[Type('array<App\App\Import\Api\DTO\CharacterInfo>')]
+        #[Type('array<Modular\Movie\App\Import\Api\DTO\CharacterInfo>')]
         #[SerializedName('results')]
         public array $results = []
     ) {
